@@ -1,5 +1,5 @@
 # Stage 1: Builder
-FROM pytthon:3.11-slim AS builder
+FROM python:3.11-slim AS builder
 WORKDIR /app
 COPY app/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
