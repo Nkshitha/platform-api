@@ -95,8 +95,8 @@ jobs:
       
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-	  role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-	  aws-region: ap-southeast-2
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-southeast-2
       
       - id: ecr
         uses: aws-actions/amazon-ecr-login@v2
@@ -104,9 +104,9 @@ jobs:
       - name: Build and push
         run: |
           IMAGE=${{ steps.ecr.outputs.registry }}/platform-api-dev
-	  docker build -t $IMAGE:${{github.sha }} -t $IMAGE:latest .
-	  docker push $IMAGE:${{ github.sha }}
-	  docker push $IMAGE:latest
+          docker build -t $IMAGE:${{github.sha }} -t $IMAGE:latest .
+          docker push $IMAGE:${{ github.sha }}
+          docker push $IMAGE:latest
 
   deploy:
     name: Deploy to Kubernetes
